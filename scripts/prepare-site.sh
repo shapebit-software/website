@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Prepares the site for Jekyll: this repository's pages, and the OS guide
-# as /docs/, with its navigation, links, and assets.
+# Prepares the site for Jekyll: this repository's pages, the OS guide
+# as /docs/, with its navigation, links, and assets, and the OS's development
+# installer as /dev (curl -fsSL https://shapebit.software/dev | bash), from the
+# checkout that DOCS_SOURCE is the guide/ of.
 # Usage: prepare-site.sh DOCS_SOURCE [DESTINATION] (mise run prepare, or CI).
 set -euo pipefail
 
@@ -37,6 +39,11 @@ find "$docs_source" -maxdepth 1 -type f -name '*.md' ! -name '_Sidebar.md' \
 # Pictures that pages show, linked as assets/<file> beside the pages.
 if [[ -d "$docs_source/assets" ]]; then
     cp -R "$docs_source/assets" "$destination/docs/assets"
+fi
+
+installer="$docs_source/../tools/dev/setup/install.sh"
+if [[ -f "$installer" ]]; then
+    cp "$installer" "$destination/dev"
 fi
 
 # Map a documentation page name to its published URL.

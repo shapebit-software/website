@@ -24,12 +24,14 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
-      - name: Check out documentation
+      - name: Check out documentation and the development installer
         uses: actions/checkout@v6
         with:
           repository: shapebit-software/os
           path: os
-          sparse-checkout: guide
+          sparse-checkout: |
+            guide
+            tools/dev/setup
       - name: Prepare documentation
         run: scripts/prepare-site.sh os/guide .jekyll-source
       - name: Configure GitHub Pages
